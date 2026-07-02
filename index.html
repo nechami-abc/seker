@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>סקר</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='5' width='14' height='10' rx='2' fill='%23D98BA0'/%3E%3Cpath d='M17 8.5l4-2.5v9l-4-2.5z' fill='%231B2A4A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Heebo:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1B2A4A;
+    --navy-soft:#3A4A6B;
+    --rose:#D98BA0;
+    --rose-dark:#C06B84;
+    --ice:#8FD3D0;
+    --ice-dark:#5FB6B2;
+    --cream:#FBF6EF;
+    --card:#FFFFFF;
+    --border:#EAE1D6;
+    --text-muted:#8B8579;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Heebo',sans-serif;
+    background:var(--cream);
+    color:var(--navy);
+    padding:48px 20px 80px;
+    line-height:1.6;
+  }
+  .wrap{max-width:760px;margin:0 auto;}
+
+  .hero{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:24px;
+    margin-bottom:36px;
+    flex-wrap:wrap;
+  }
+  .hero-text h1{
+    font-family:'Rubik',sans-serif;
+    font-size:34px;
+    font-weight:700;
+    color:var(--navy);
+    margin-bottom:4px;
+  }
+  .hero-text h2{
+    font-family:'Rubik',sans-serif;
+    font-size:26px;
+    font-weight:600;
+    color:var(--navy);
+    margin-bottom:14px;
+  }
+  .hero-text p{
+    font-size:15px;
+    color:var(--navy-soft);
+    max-width:480px;
+  }
+  .hero-badge{
+    width:100px;height:100px;border-radius:50%;
+    background:linear-gradient(135deg,var(--ice) 0%, var(--rose) 100%);
+    flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+    opacity:.9;
+  }
+  .hero-badge svg{width:52px;height:52px;}
+
+  .profile-input{
+    width:100%;
+    border:1.5px solid var(--border);
+    border-radius:12px;
+    padding:11px 14px;
+    font-family:'Heebo',sans-serif;
+    font-size:14.5px;
+    color:var(--navy);
+    background:#fff;
+  }
+  .profile-input:focus{outline:none;border-color:var(--ice-dark);}
+
+  .progress-row{
+    display:flex;align-items:center;justify-content:space-between;
+    font-size:13px;color:var(--text-muted);margin-bottom:8px;
+  }
+  .progress-track{
+    height:8px;background:#EFE8DE;border-radius:99px;overflow:hidden;margin-bottom:32px;
+  }
+  .progress-fill{
+    height:100%;background:var(--rose);border-radius:99px;
+    transition:width .4s ease;
+  }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:36px 40px;
+  }
+
+  .part-title{
+    text-align:center;
+    font-family:'Rubik',sans-serif;
+    font-weight:600;
+    font-size:19px;
+    color:var(--navy);
+    margin-bottom:28px;
+    display:flex;align-items:center;justify-content:center;gap:14px;
+  }
+  .part-title .dash{flex:1;max-width:60px;height:1px;background:var(--border);}
+
+  .question{
+    background:#FCFAF6;
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:22px 24px;
+    margin-bottom:18px;
+  }
+  .question-label{
+    font-weight:600;
+    font-size:15.5px;
+    color:var(--navy);
+    margin-bottom:6px;
+  }
+  .question-sub{
+    font-size:12.5px;
+    color:var(--text-muted);
+    margin-bottom:14px;
+  }
+
+  .options{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:10px;
+    margin-top:14px;
+  }
+  .option{
+    display:flex;align-items:center;justify-content:space-between;
+    border:1.5px solid var(--border);
+    border-radius:12px;
+    padding:13px 16px;
+    cursor:pointer;
+    font-size:14px;
+    color:var(--navy-soft);
+    background:#fff;
+    transition:border-color .15s ease, background .15s ease;
+    user-select:none;
+  }
+  .option:hover{border-color:var(--ice-dark);}
+  .option input{display:none;}
+  .option .dot{
+    width:18px;height:18px;border-radius:50%;
+    border:2px solid var(--ice-dark);
+    flex-shrink:0;
+    position:relative;
+  }
+  .option input:checked ~ .dot{border-color:var(--rose-dark);}
+  .option input:checked ~ .dot::after{
+    content:'';position:absolute;inset:3px;border-radius:50%;background:var(--rose-dark);
+  }
+  .option.checked{border-color:var(--rose-dark);background:#FDF3F5;color:var(--navy);font-weight:500;}
+
+  textarea{
+    width:100%;
+    border:1.5px solid var(--border);
+    border-radius:12px;
+    padding:12px 14px;
+    font-family:'Heebo',sans-serif;
+    font-size:14px;
+    color:var(--navy);
+    resize:vertical;
+    min-height:80px;
+    background:#fff;
+  }
+  textarea:focus{outline:none;border-color:var(--ice-dark);}
+
+  .scale-row{display:flex;gap:8px;margin-top:14px;}
+  .scale-btn{
+    flex:1;
+    text-align:center;
+    border:1.5px solid var(--border);
+    border-radius:10px;
+    padding:12px 0;
+    cursor:pointer;
+    font-weight:600;
+    color:var(--navy-soft);
+    background:#fff;
+  }
+  .scale-btn.checked{border-color:var(--rose-dark);background:#FDF3F5;color:var(--rose-dark);}
+  .scale-labels{display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-muted);margin-top:6px;}
+
+  .nav-row{
+    display:flex;justify-content:center;gap:12px;margin-top:8px;
+  }
+  .btn-next{
+    background:var(--rose);
+    color:#fff;
+    border:none;
+    border-radius:99px;
+    padding:13px 40px;
+    font-family:'Heebo',sans-serif;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .15s ease;
+  }
+  .btn-next:hover{background:var(--rose-dark);}
+  .btn-next:disabled{opacity:.6;cursor:default;}
+  .btn-back{
+    background:transparent;
+    color:var(--navy-soft);
+    border:1.5px solid var(--border);
+    border-radius:99px;
+    padding:13px 30px;
+    font-family:'Heebo',sans-serif;
+    font-size:15px;
+    cursor:pointer;
+  }
+  .btn-back:hover{border-color:var(--ice-dark);}
+
+  .submit-error{
+    display:none;
+    text-align:center;
+    font-size:13px;
+    color:var(--rose-dark);
+    background:#FDF3F5;
+    border:1px solid var(--rose);
+    border-radius:12px;
+    padding:12px 16px;
+    margin-top:14px;
+  }
+  .submit-error.show{display:block;}
+
+  /* thank you screen */
+  .thanks{
+    display:none;
+    text-align:center;
+    padding:70px 20px 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  .thanks.show{display:block;}
+  .check-circle{
+    width:74px;height:74px;border-radius:50%;
+    border:3px solid var(--ice-dark);
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 24px;
+    background:#fff;
+  }
+  .thanks h2{
+    font-family:'Rubik',sans-serif;
+    font-size:34px;font-weight:700;color:var(--navy);
+    margin-bottom:14px;
+  }
+  .thanks .lead{
+    display:inline-block;
+    background:var(--rose);
+    color:#fff;
+    font-weight:600;
+    padding:6px 18px;
+    border-radius:99px;
+    font-size:14px;
+    margin-bottom:22px;
+  }
+  .thanks p{
+    max-width:480px;margin:0 auto 26px;
+    color:var(--navy-soft);
+    font-size:14.5px;
+  }
+  .confetti{
+    position:absolute;
+    border-radius:3px;
+    opacity:.75;
+    animation:fall 3.2s linear infinite;
+  }
+  @keyframes fall{
+    0%{transform:translateY(-20px) rotate(0deg);}
+    100%{transform:translateY(340px) rotate(360deg);}
+  }
+
+  @media(max-width:600px){
+    .card{padding:26px 20px;}
+    .hero{flex-direction:column-reverse;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="hero-text">
+      <h1>היי</h1>
+      <h2>תודה שאת כאן.</h2>
+      <p>הסקר נועד להבין איך נראה יום עבודה אמיתי בעריכת וידאו ומה יכול להפוך אותו ליותר פשוט, נעים וזורם. התשובות שלך ממש חשובות.</p>
+    </div>
+    <div class="hero-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1B2A4A" stroke-width="1.6"><rect x="3" y="5" width="14" height="10" rx="1.5"/><path d="M17 8.5l4-2.5v9l-4-2.5"/></svg>
+    </div>
+  </div>
+
+  <div class="card" id="profileCard">
+    <div class="part-title"><span class="dash"></span>קצת עלייך<span class="dash"></span></div>
+    <div class="question">
+      <div class="question-label">מה שמך?</div>
+      <input type="text" id="respondentName" class="profile-input">
+    </div>
+    <div class="question">
+      <div class="question-label">מה גילך?</div>
+      <input type="number" id="respondentAge" class="profile-input" min="14" max="99">
+    </div>
+    <div class="nav-row">
+      <button class="btn-next" onclick="startQuiz()">הבא ›</button>
+    </div>
+  </div>
+
+  <div id="quiz" style="display:none;">
+    <div class="progress-row">
+      <span id="progressPct">6%</span>
+      <span id="progressLabel">שאלה 1 מתוך 17</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:6%"></div></div>
+
+    <div class="card" id="cardArea"></div>
+    <div class="submit-error" id="submitError">לא הצלחנו לשלוח את התשובות. בדקי את החיבור לאינטרנט ולחצי שוב על "שליחה".</div>
+  </div>
+
+  <div class="card thanks" id="thanksCard">
+    <div class="check-circle">
+      <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#5FB6B2" stroke-width="2.5"><polyline points="4,13 9,18 20,6"/></svg>
+    </div>
+    <h2>תודה רבה!</h2>
+    <div class="lead">ההשתתפות שלך עושה שינוי אמיתי.</div>
+    <p>בעזרת השם, התשובות שלך יעזרו לנו ולכל העוסקות בתחום — אפטריסטיות, גרפיקאיות ועורכות וידאו — לייצר עבודה קלה, מדויקת ומהנה יותר.</p>
+  </div>
+
+</div>
+
+<script>
+const parts = [
+  { title:"חלק 1 — רקע קצר", icon:"", questions:[
+    {id:1, text:"במה את עוסקת?", type:"radio", options:["עריכת וידאו / אפטר אפקטס","גרפיקה","שילוב של שניהם"]},
+    {id:2, text:"ניסיון בתחום", type:"radio", options:["פחות משנה","1–3 שנים","3–5 שנים","5+ שנים"]},
+    {id:3, text:"סוגי לקוחות עיקריים", type:"radio", options:["פרטיים","עסקים","מוסדות / ארגונים","שילוב של כמה"]}
+  ]},
+  { title:"חלק 2 — פרויקטים", questions:[
+    {id:4, text:"תארי בקצרה פרויקט אחרון שעבדת עליו", type:"text"},
+    {id:5, text:"כמה זמן בערך הוא לקח?", type:"radio", options:["שעה","1–3 שעות","חצי יום","יום או יותר","כמה ימים"]},
+    {id:6, text:"מה היה החלק הכי מאתגר בפרויקט הזה?", type:"text"}
+  ]},
+  { title:"חלק 3 — עבודה יומיומית", questions:[
+    {id:7, text:"אילו פעולות חזרו על עצמן הכי הרבה בפרויקט האחרון?", type:"text"},
+    {id:8, text:"איפה הרגשת שהלך הכי הרבה זמן על דברים טכניים?", type:"text"},
+    {id:9, text:"מה הכי קורה לך שוב ושוב בכל פרויקט?", type:"text"}
+  ]},
+  { title:"חלק 4 — עומס ותדירות", questions:[
+    {id:10, text:"כמה פעמים בשבוע יש לך פעולות שחוזרות על עצמן?", type:"radio", options:["כמעט לא","לפעמים","הרבה","כל יום"]},
+    {id:11, text:"כמה זמן זה בערך לוקח לך בשבוע?", type:"radio", options:["פחות משעה","1–3 שעות","3–6 שעות","6–10 שעות","10+ שעות"]},
+    {id:12, text:"עד כמה זה משפיע על זרימת העבודה שלך?", sub:"1 = כמעט לא מורגש · 5 = משפיע מאוד על זמן / עומס / לחץ", type:"scale"}
+  ]},
+  { title:"חלק 5 — תקשורת וקבצים", questions:[
+    {id:13, text:"איך את מקבלת חומרים מהלקוחות?", type:"radio", options:["מייל","דרייב / קבצים משותפים","העברה פיזית (קבצים גדולים)","שילוב של כמה"]},
+    {id:14, text:"איך לקוחות שולחים לך תיקונים והערות?", type:"radio", options:["הודעות טקסט","הערות על וידאו / צילום מסך","שיחה","שילוב של כמה"]},
+    {id:15, text:"כמה פעמים חסר לך מידע או קובץ מהלקוח?", type:"radio", options:["כמעט אף פעם","לפעמים","לעיתים קרובות","כמעט תמיד"]},
+    {id:16, text:"מה הכי מאתגר בתקשורת עם לקוחות?", type:"text"}
+  ]},
+  { title:"חלק 6 — תובנה מרכזית", questions:[
+    {id:17, text:"אם היית יכולה לשנות דבר אחד בעבודה שלך — מה זה היה?", type:"text"}
+  ]}
+];
+
+const TOTAL_Q = 17;
+let current = 0;
+const answers = {};
+
+function startQuiz(){
+  document.getElementById('profileCard').style.display = 'none';
+  const quiz = document.getElementById('quiz');
+  quiz.style.display = 'block';
+  renderPart();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function renderPart(){
+  const part = parts[current];
+  const cardArea = document.getElementById('cardArea');
+  let html = `<div class="part-title"><span class="dash"></span>${part.title}<span class="dash"></span></div>`;
+
+  part.questions.forEach(q=>{
+    html += `<div class="question"><div class="question-label">${q.id}. ${q.text}</div>`;
+    if(q.sub) html += `<div class="question-sub">${q.sub}</div>`;
+    if(q.type==="radio"){
+      html += `<div class="options">`;
+      q.options.forEach((opt,i)=>{
+        const checked = answers[q.id]===opt ? "checked" : "";
+        html += `<label class="option ${checked}" onclick="selectRadio(${q.id},'${opt.replace(/'/g,"\\'")}',this)">
+          <input type="radio" name="q${q.id}"><span>${opt}</span><span class="dot"></span>
+        </label>`;
+      });
+      html += `</div>`;
+    } else if(q.type==="text"){
+      const val = answers[q.id] || "";
+      html += `<textarea placeholder="כתבי כאן..." oninput="answers[${q.id}]=this.value">${val}</textarea>`;
+    } else if(q.type==="scale"){
+      html += `<div class="scale-row">`;
+      for(let i=1;i<=5;i++){
+        const checked = answers[q.id]===i ? "checked" : "";
+        html += `<div class="scale-btn ${checked}" onclick="selectScale(${q.id},${i},this)">${i}</div>`;
+      }
+      html += `</div><div class="scale-labels"><span>כמעט לא מורגש</span><span>משפיע מאוד</span></div>`;
+    }
+    html += `</div>`;
+  });
+
+  html += `<div class="nav-row">`;
+  if(current>0) html += `<button class="btn-back" onclick="prevPart()">חזרה</button>`;
+  html += `<button class="btn-next" id="nextBtn" onclick="nextPart()">${current===parts.length-1 ? "שליחה" : "הבא"} ›</button>`;
+  html += `</div>`;
+
+  cardArea.innerHTML = html;
+  document.getElementById('submitError').classList.remove('show');
+  updateProgress();
+}
+
+function selectRadio(qid, val, el){
+  answers[qid]=val;
+  el.parentElement.querySelectorAll('.option').forEach(o=>o.classList.remove('checked'));
+  el.classList.add('checked');
+  el.querySelector('input').checked = true;
+}
+function selectScale(qid, val, el){
+  answers[qid]=val;
+  el.parentElement.querySelectorAll('.scale-btn').forEach(b=>b.classList.remove('checked'));
+  el.classList.add('checked');
+}
+function updateProgress(){
+  const firstQ = parts[current].questions[0].id;
+  const pct = Math.round((firstQ/TOTAL_Q)*100);
+  document.getElementById('progressFill').style.width = pct+'%';
+  document.getElementById('progressPct').textContent = pct+'%';
+  document.getElementById('progressLabel').textContent = `שאלה ${firstQ} מתוך ${TOTAL_Q}`;
+}
+function nextPart(){
+  if(current < parts.length-1){
+    current++;
+    renderPart();
+    window.scrollTo({top:0,behavior:'smooth'});
+  } else {
+    showThanks();
+  }
+}
+function prevPart(){
+  if(current>0){
+    current--;
+    renderPart();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+}
+
+// כתובת ה-webhook לשמירת תשובה חדשה (workflow נפרד מזה שקורא תוצאות)
+const WEBHOOK_URL = 'https://spieglernechami.prodocstalmidim.com/webhook/seker-submit';
+
+async function saveResponse(){
+  const name = document.getElementById('respondentName').value.trim();
+  const age = document.getElementById('respondentAge').value.trim();
+  const STORAGE_KEY = 'levelup_survey_responses';
+  const payload = { submittedAt: new Date().toISOString(), name: name, age: age, answers: answers };
+
+  // שמירה מקומית כגיבוי (לא תלוי בשליחה לרשת)
+  try{
+    const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    existing.push({ id: Date.now(), ...payload });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+  }catch(e){ /* localStorage לא זמין - לא קריטי */ }
+
+  // חשוב: בלי header של Content-Type כדי שהדפדפן לא ישלח בקשת OPTIONS (preflight)
+  // שחלק משרתי n8n לא מגיבים לה כראוי וגורמת לשגיאת CORS.
+  const res = await fetch(WEBHOOK_URL, {
+    method: 'POST',
+    body: JSON.stringify(payload)
+  });
+
+  if(!res.ok){
+    throw new Error('bad response: ' + res.status);
+  }
+}
+
+async function showThanks(){
+  const submitBtn = document.getElementById('nextBtn');
+  const errorBox = document.getElementById('submitError');
+  errorBox.classList.remove('show');
+  if(submitBtn){ submitBtn.textContent = 'שולח...'; submitBtn.disabled = true; }
+
+  try{
+    await saveResponse();
+  }catch(err){
+    console.error('שגיאה בשליחת הנתונים ל-n8n:', err);
+    errorBox.classList.add('show');
+    if(submitBtn){ submitBtn.textContent = 'שליחה ›'; submitBtn.disabled = false; }
+    return;
+  }
+
+  document.getElementById('quiz').style.display='none';
+  const t = document.getElementById('thanksCard');
+  t.classList.add('show');
+  const colors = ['#D98BA0','#8FD3D0','#1B2A4A','#F3D3DC'];
+  for(let i=0;i<24;i++){
+    const c = document.createElement('div');
+    c.className='confetti';
+    const size = 6+Math.random()*6;
+    c.style.width=size+'px';
+    c.style.height=size+'px';
+    c.style.left=(Math.random()*100)+'%';
+    c.style.top=(-20-Math.random()*100)+'px';
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDelay=(Math.random()*3)+'s';
+    c.style.animationDuration=(2.5+Math.random()*2)+'s';
+    t.appendChild(c);
+  }
+}
+
+// אם הדפדפן משחזר את העמוד מהזיכרון (bfcache) אחרי לחיצה על "רענון" או "אחורה" -
+// זה גורם למסך "תודה" להישאר תקוע. הקוד הזה מאלץ טעינה אמיתית מחדש במקרה כזה.
+window.addEventListener('pageshow', function(event){
+  if(event.persisted){
+    window.location.reload();
+  }
+});
+</script>
+</body>
+</html>
